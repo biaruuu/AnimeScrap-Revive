@@ -1,0 +1,38 @@
+name: Release APK
+
+on:
+  push:
+    branches: [ "release-apk" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: gradle
+
+      - name: Build APK
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --stacktrace
+
+      - name: Publish pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v2.5.3-revive.${{ github.run_number }}
+        run: |
+          gh release create "$TAG" app/build/outputs/apk/debug/*.apk \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --prerelease \
+            --title "AnimeScrap Revive $TAG (test build)" \
+            --notes "Debug-signed test build of the current code. Anime sources have not been tested. To install a newer test build you may need to uninstall this one first."
