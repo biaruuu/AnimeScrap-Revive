@@ -1,7 +1,6 @@
 package com.talent.animescrap_common.source
 
 import com.talent.animescrap_common.model.AnimeDetails
-import com.talent.animescrap_common.model.AnimeStreamLink
 import com.talent.animescrap_common.model.SimpleAnime
 
 interface AnimeSource {
@@ -9,10 +8,4 @@ interface AnimeSource {
     suspend fun searchAnime(searchedText: String): ArrayList<SimpleAnime>
     suspend fun latestAnime(): ArrayList<SimpleAnime>
     suspend fun trendingAnime(): ArrayList<SimpleAnime>
-    suspend fun streamLink(
-        animeUrl: String,
-        animeEpCode: String,
-        extras: List<String>? = null
-    ): AnimeStreamLink
 }
-

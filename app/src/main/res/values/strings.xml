@@ -59,7 +59,7 @@
     <string name="seek_seconds_forward">+%d seconds</string>
     <string name="seek_seconds_backward">-%d seconds</string>
 
-    <string name="anime_details_error_message">Something went wrong, unable to connect to the server. Please check your network connection</string>
+    <string name="anime_details_error_message">Couldn\'t load anime. Check your connection and try again. If you use MyAnimeList, also check your Client ID in Settings.</string>
     <string name="no_favorites_text">Your Favorites will show here</string>
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="player">Player</string>
@@ -67,7 +67,7 @@
     <string name="update_available">Update Available</string>
     <string name="update_not_available">No Update Available</string>
     <string name="downloading_update">Downloading Update</string>
-    <string name="check_update_pref_summary">Check for newer version of the app</string>
+    <string name="check_update_pref_summary">Open the releases page</string>
     <string name="check_update_pref">Check for updates</string>
     <string name="sort">Sort</string>
     <string name="video_cache_perf_title">Enable Video Cache</string>
@@ -76,5 +76,12 @@
     <string name="auto_play_summary">Autoplay next episode when the current episode ends</string>
     <string name="auto_play_title">Autoplay next episode</string>
     <string name="press_back_again_in_player">Press Back Again to Exit Player</string>
+
+    <string name="mal_client_id_title">MyAnimeList Client ID</string>
+    <string name="mal_client_id_missing">Required for MyAnimeList. Create one at myanimelist.net/apiconfig</string>
+    <string name="mal_client_id_set">Client ID saved</string>
+    <string name="official_watch_title">Where to watch</string>
+    <string name="no_watch_links">No official streaming link is listed for this title.</string>
+    <string name="no_app_for_link">No app can open this link</string>
 
 </resources>

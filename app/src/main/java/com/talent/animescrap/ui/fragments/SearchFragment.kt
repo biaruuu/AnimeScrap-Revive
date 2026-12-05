@@ -9,13 +9,11 @@ import android.view.ViewGroup
 import androidx.core.widget.addTextChangedListener
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
-import androidx.preference.PreferenceManager
 import androidx.recyclerview.widget.GridLayoutManager
 import com.talent.animescrap.adapter.AnimeRecyclerAdapter
 import com.talent.animescrap.databinding.FragmentSearchBinding
 import com.talent.animescrap.ui.viewmodels.SearchViewModel
 import dagger.hilt.android.AndroidEntryPoint
-import java.util.*
 
 @AndroidEntryPoint
 class SearchFragment : Fragment() {
@@ -23,14 +21,7 @@ class SearchFragment : Fragment() {
     private var _binding: FragmentSearchBinding? = null
     private val binding get() = _binding!!
     private val searchViewModel by viewModels<SearchViewModel>()
-    private val selectedSource by lazy {
-        PreferenceManager
-            .getDefaultSharedPreferences(requireContext())
-            .getString("source", "yugen")
-    }
-    private val rvAdapter by lazy {
-        AnimeRecyclerAdapter(if (selectedSource == "kiss_kh") "landscape card" else "portrait card")
-    }
+    private val rvAdapter by lazy { AnimeRecyclerAdapter() }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -57,9 +48,7 @@ class SearchFragment : Fragment() {
         }
 
         binding.textInputEditText.addTextChangedListener {
-            val searchedText =
-                it.toString().lowercase(Locale.ENGLISH).replace("[^A-Za-z0-9]".toRegex(), " ")
-                    .trim().replace("\\s+".toRegex(), " ").replace(" ", "+")
+            val searchedText = it.toString().trim().replace("\\s+".toRegex(), " ")
 
             if (searchedText.length >= 3) {
                 binding.progressbarInMain.visibility = View.VISIBLE

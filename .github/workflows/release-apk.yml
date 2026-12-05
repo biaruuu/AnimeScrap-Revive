@@ -20,6 +20,13 @@ jobs:
           distribution: 'temurin'
           cache: gradle
 
+      - name: Test sources (including live AniList calls)
+        env:
+          LIVE_API_TEST: "1"
+        run: |
+          chmod +x gradlew
+          ./gradlew :animeSources:testDebugUnitTest --stacktrace
+
       - name: Build APK
         run: |
           chmod +x gradlew
@@ -28,11 +35,11 @@ jobs:
       - name: Publish pre-release
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: v2.5.3-revive.${{ github.run_number }}
+          TAG: v3.0.0-revive.${{ github.run_number }}
         run: |
           gh release create "$TAG" app/build/outputs/apk/debug/*.apk \
             --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" \
             --prerelease \
             --title "AnimeScrap Revive $TAG (test build)" \
-            --notes "Debug-signed test build of the current code. Anime sources have not been tested. To install a newer test build you may need to uninstall this one first."
+            --notes "Uses AniList (default) or MyAnimeList (needs your Client ID in Settings) and links to official streaming services. Debug-signed test build: uninstall the earlier one first."

@@ -91,14 +91,14 @@
 
                     <!-- Last watched text -->
                     <TextView
-                        android:id="@+id/last_watched_txt"
+                        android:id="@+id/anime_info_txt"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_gravity="start"
                         android:paddingStart="8dp"
                         android:paddingTop="4dp"
                         android:paddingEnd="8dp"
-                        android:text="@string/not_started_yet" />
+                        tools:text="TV • 2023 • Finished" />
                 </LinearLayout>
 
             </FrameLayout>
@@ -146,106 +146,31 @@
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
-                <!-- Episode button -->
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/ep_card"
-                    style="@style/Widget.Material3.CardView.Filled"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_margin="6dp"
-                    android:clickable="true"
-                    android:focusable="true"
-                    app:cardBackgroundColor="?attr/colorSurface">
-
-                    <LinearLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:gravity="center"
-                        android:orientation="vertical"
-                        android:paddingHorizontal="12dp"
-                        android:paddingVertical="6dp">
-
-                        <RelativeLayout
-                            android:layout_width="wrap_content"
-                            android:layout_height="22dp"
-                            android:gravity="center">
-
-                            <ImageView
-                                android:id="@+id/imageViewEp"
-                                android:layout_width="16dp"
-                                android:layout_height="18dp"
-                                android:layout_centerVertical="true"
-                                android:contentDescription="@string/select_episode"
-                                android:paddingTop="2dp"
-                                android:src="@drawable/ic_episode" />
-
-                            <TextView
-                                android:id="@+id/ep_text_view"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_centerVertical="true"
-                                android:layout_toEndOf="@+id/imageViewEp"
-                                android:fontFamily="sans-serif-condensed-medium"
-                                android:paddingHorizontal="6dp"
-                                android:textSize="14sp"
-                                tools:text="12 - DUB" />
-                        </RelativeLayout>
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/select_episode"
-                            android:textAlignment="center" />
-
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-
-                <!-- Play button -->
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/play_card"
-                    style="@style/Widget.Material3.CardView.Filled"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:clickable="true"
-                    android:focusable="true"
-                    app:cardBackgroundColor="?attr/colorSurface">
-
-                    <LinearLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:paddingHorizontal="12dp"
-                        android:paddingVertical="6dp">
-
-                        <ImageView
-                            android:id="@+id/episodeButtonForSpinner"
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:layout_gravity="center"
-                            android:contentDescription="@string/play_button_text"
-                            android:scaleType="centerInside"
-                            android:src="@drawable/ic_play" />
-
-                        <TextView
-                            android:id="@+id/playButtonText"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/play_button_text"
-                            android:textAlignment="center" />
-
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-
             </LinearLayout>
 
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="18dp"
+                android:text="@string/official_watch_title"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <!-- Official streaming and database links, filled in code -->
+            <LinearLayout
+                android:id="@+id/watch_links"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="18dp"
+                android:paddingTop="4dp" />
 
             <!-- Synopsis -->
             <TextView
                 android:id="@+id/anime_details_txt"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:padding="18dp"
-                android:textStyle="italic" />
+                android:padding="18dp" />
 
         </LinearLayout>
 

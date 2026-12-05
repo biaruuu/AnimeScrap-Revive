@@ -17,8 +17,8 @@ android {
         applicationId "com.talent.animescrap"
         minSdk 23
         targetSdk 34
-        versionCode 18
-        versionName "2.5.3"
+        versionCode 19
+        versionName "3.0.0"
         archivesBaseName = "AnimeScrap"
 
         kapt {
@@ -69,13 +69,6 @@ dependencies {
     implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
     implementation project(path: ':AnimeScrapCommon')
     implementation project(path: ':animeSources')
-
-    // ExoPlayer + HLS + UI + MediaSession
-    def exo_version = "2.19.1"
-    implementation "com.google.android.exoplayer:exoplayer:$exo_version"
-    implementation "com.google.android.exoplayer:exoplayer-ui:$exo_version"
-    implementation "com.google.android.exoplayer:exoplayer-hls:$exo_version"
-    implementation "com.google.android.exoplayer:extension-mediasession:$exo_version"
 
     // MVVM
     implementation 'androidx.lifecycle:lifecycle-livedata-ktx:2.6.2'

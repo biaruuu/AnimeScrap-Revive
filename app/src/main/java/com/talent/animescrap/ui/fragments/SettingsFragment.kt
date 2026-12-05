@@ -1,17 +1,16 @@
 package com.talent.animescrap.ui.fragments
 
-import android.app.UiModeManager
+import android.content.ActivityNotFoundException
 import android.content.Intent
-import android.content.res.Configuration
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
 import androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_NO
 import androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_YES
 import androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode
-import androidx.lifecycle.ViewModelProvider
+import androidx.preference.EditTextPreference
 import androidx.preference.ListPreference
 import androidx.preference.Preference
 import androidx.preference.PreferenceCategory
@@ -19,9 +18,6 @@ import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.SwitchPreferenceCompat
 import com.google.android.material.snackbar.Snackbar
 import com.talent.animescrap.R
-import com.talent.animescrap.ui.activities.MainActivity
-import com.talent.animescrap.ui.viewmodels.UpdateViewModel
-import com.talent.animescrap_common.utils.Utils.httpClient
 import com.talent.animescrapsources.SourceSelector
 import dagger.hilt.android.AndroidEntryPoint
 import java.util.Locale
@@ -36,18 +32,30 @@ class SettingsFragment : PreferenceFragmentCompat() {
         val sourceCategory = preferenceScreen.findPreference<PreferenceCategory>("source_pref_category")
 
         val sourcePreference = ListPreference(requireContext())
-        sourcePreference.key = "source"
+        sourcePreference.key = SourceSelector.SOURCE_KEY
         sourcePreference.title = getString(R.string.source_list_pref_title)
-        val sourceList = SourceSelector(requireContext()).sourceMap.keys
-        sourcePreference.entryValues = sourceList.toTypedArray()
-        sourcePreference.entries = sourceList.map {
-            it.uppercase().replace("_", " ")
-        }.toTypedArray()
-        sourcePreference.setDefaultValue("yugen")
-        sourcePreference.summaryProvider = Preference.SummaryProvider<ListPreference> { preference ->
-                preference.value?.uppercase()?.replace("_", " ")
-        }
+        sourcePreference.entryValues = SourceSelector.displayNames.keys.toTypedArray()
+        sourcePreference.entries = SourceSelector.displayNames.values.toTypedArray()
+        sourcePreference.setDefaultValue(SourceSelector.ANILIST)
+        sourcePreference.summaryProvider = ListPreference.SimpleSummaryProvider.getInstance()
         sourceCategory?.addPreference(sourcePreference)
+
+        val clientIdPreference = EditTextPreference(requireContext())
+        clientIdPreference.key = SourceSelector.MAL_CLIENT_ID_KEY
+        clientIdPreference.title = getString(R.string.mal_client_id_title)
+        clientIdPreference.dialogTitle = getString(R.string.mal_client_id_title)
+        clientIdPreference.summaryProvider = Preference.SummaryProvider<EditTextPreference> {
+            getString(
+                if (it.text.isNullOrBlank()) R.string.mal_client_id_missing
+                else R.string.mal_client_id_set
+            )
+        }
+        clientIdPreference.setOnPreferenceChangeListener { _, _ ->
+            // Post so the new value is saved before the app restarts.
+            view?.post { restartApp() }
+            true
+        }
+        sourceCategory?.addPreference(clientIdPreference)
 
 
         val dynamicColorsPref = findPreference<SwitchPreferenceCompat>("dynamic_colors")
@@ -69,18 +77,14 @@ class SettingsFragment : PreferenceFragmentCompat() {
             true
         }
 
-        val sourcePref = findPreference<ListPreference>("source")
-        sourcePref?.setOnPreferenceChangeListener { _, newValue ->
-            httpClient = httpClient.newBuilder().build()
-            startActivity(Intent.makeRestartActivityTask(activity?.intent?.component))
+        sourcePreference.setOnPreferenceChangeListener { _, newValue ->
             Toast.makeText(
                 requireContext(),
-                "Source changed to ${
-                    newValue.toString().uppercase().replace("_", " ")
-                }",
+                "Source changed to ${SourceSelector.displayNames[newValue.toString()]}",
                 Toast.LENGTH_SHORT
             ).show()
-            return@setOnPreferenceChangeListener true
+            view?.post { restartApp() }
+            true
         }
 
         findPreference<ListPreference>("dark_mode")?.setOnPreferenceChangeListener { _, newValue ->
@@ -103,29 +107,19 @@ class SettingsFragment : PreferenceFragmentCompat() {
             findPreference<SwitchPreferenceCompat>("dynamic_colors")?.isVisible = false
         }
 
-        val uiModeManager =
-            requireActivity().getSystemService(AppCompatActivity.UI_MODE_SERVICE) as UiModeManager
-        if (uiModeManager.currentModeType == Configuration.UI_MODE_TYPE_TELEVISION) {
-            findPreference<SwitchPreferenceCompat>("pip")?.isVisible = false
-        }
-
         findPreference<Preference>("check_update")?.setOnPreferenceClickListener {
-            if (activity != null) {
-                val updateViewModel = (activity as MainActivity).run {
-                    ViewModelProvider(this)[UpdateViewModel::class.java]
-                }
-                updateViewModel.checkForNewUpdate()
-                updateViewModel.isUpdateAvailable.observe(viewLifecycleOwner) { updateDetails ->
-                    if (updateDetails.isUpdateAvailable) {
-                        (activity as MainActivity).showUpdateAlertDialog(updateDetails)
-                    } else {
-                        (activity as MainActivity).showNoUpdateSnackBar()
-
-                    }
-                }
+            val releases = Uri.parse("https://github.com/biaruuu/AnimeScrap-Revive/releases")
+            try {
+                startActivity(Intent(Intent.ACTION_VIEW, releases))
+            } catch (e: ActivityNotFoundException) {
+                Toast.makeText(requireContext(), R.string.no_app_for_link, Toast.LENGTH_SHORT).show()
             }
-            return@setOnPreferenceClickListener true
+            true
         }
 
+    }
+
+    private fun restartApp() {
+        activity?.let { startActivity(Intent.makeRestartActivityTask(it.intent.component)) }
     }
 }

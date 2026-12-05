@@ -8,7 +8,6 @@ import com.talent.animescrap.R
 import com.talent.animescrap.room.FavRoomModel
 import com.talent.animescrap.room.LinkDao
 import com.talent.animescrap_common.model.AnimeDetails
-import com.talent.animescrap_common.model.AnimeStreamLink
 import com.talent.animescrap_common.model.SimpleAnime
 import com.talent.animescrapsources.SourceSelector
 import com.talent.animescrap_common.source.AnimeSource
@@ -25,11 +24,6 @@ interface AnimeRepository {
     suspend fun searchAnimeFromSite(searchUrl: String): ArrayList<SimpleAnime>
     suspend fun getLatestAnimeFromSite(): ArrayList<SimpleAnime>
     suspend fun getTrendingAnimeFromSite(): ArrayList<SimpleAnime>
-    suspend fun getStreamLink(
-        animeUrl: String,
-        animeEpCode: String,
-        extras: List<String>
-    ): AnimeStreamLink
 
     // Room Operations
     suspend fun getFavoritesFromRoom(): Flow<List<SimpleAnime>>
@@ -46,9 +40,9 @@ class AnimeRepositoryImpl @Inject constructor(
 
     private val selectedSource = PreferenceManager
         .getDefaultSharedPreferences(application)
-        .getString("source", "yugen")
+        .getString("source", SourceSelector.ANILIST)
 
-    private val animeSource : AnimeSource = SourceSelector(application as Context).getSelectedSource(selectedSource ?: "yugen")
+    private val animeSource : AnimeSource = SourceSelector(application as Context).getSelectedSource(selectedSource ?: SourceSelector.ANILIST)
 
     override suspend fun getAnimeDetailsFromSite(contentLink: String) =
         withContext(Dispatchers.IO) {
@@ -93,22 +87,6 @@ class AnimeRepositoryImpl @Inject constructor(
                 Log.e(TAG, e.toString())
                 return@withContext arrayListOf()
             }
-        }
-
-    override suspend fun getStreamLink(
-        animeUrl: String,
-        animeEpCode: String,
-        extras: List<String>
-    ): AnimeStreamLink =
-        withContext(Dispatchers.IO) {
-            Log.i(TAG, "Getting the anime stream Link")
-            try {
-                return@withContext animeSource.streamLink(animeUrl, animeEpCode, extras)
-            } catch (e: Exception) {
-                Log.e(TAG, e.toString())
-                return@withContext AnimeStreamLink("", "", false)
-            }
-
         }
 
     override suspend fun getFavoritesFromRoom() = withContext(Dispatchers.IO) {

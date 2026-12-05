@@ -17,8 +17,8 @@ import javax.inject.Inject
 class AnimeDetailsViewModel @Inject constructor(
     private val animeRepository: AnimeRepository
 ) : ViewModel() {
-    private val _animeDetails = MutableLiveData<AnimeDetails>()
-    val animeDetails: LiveData<AnimeDetails> = _animeDetails
+    private val _animeDetails = MutableLiveData<AnimeDetails?>()
+    val animeDetails: LiveData<AnimeDetails?> = _animeDetails
 
     fun getAnimeDetails(contentLink: String) {
         viewModelScope.launch {
